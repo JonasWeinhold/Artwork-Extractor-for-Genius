@@ -3117,7 +3117,7 @@ chrome.storage.local.get([
                     'tr': `["${songTitle}"${featuringText} için şarkı sözleri]`,
                     'uk': `[Текст пісні «${songTitle}»${featuringText}]`,
                     'ur': `[کے لیریکس "${songTitle}" ${primaryArtistsText}${featuringText}]`,
-                    'uz': `[«${songTitle}» qoʻshigʻi matni${featuringText}]`,
+                    'uz': `[«${songTitle}» qöşiği matni${featuringText}]`,
                     'vi': `[Lời bài hát "${songTitle}"${featuringText}]`,
                     'zh': `[${primaryArtistsText}《${songTitle}》${formattedFeaturingText}歌词]`,
                     'zh-hant': `[${primaryArtistsText}《${songTitle}》${formattedFeaturingText}歌詞]`,
@@ -3142,6 +3142,7 @@ chrome.storage.local.get([
                     'pt': `<b>[Letra da [prévia]()]</b>`,
                     'sk': `<b>[Lyrics from [Snippet]()]</b>`,
                     'tr': `<b>[[Kesit]() şarkı sözleri, resmî sözler yayımlanınca güncellenecektir]</b>`,
+                    'uz': `<b>[Parçadan matn]</b>`,
                 }
             };
 
@@ -4003,21 +4004,25 @@ chrome.storage.local.get([
                         { displayText: "Header", fullText: "Header", hoverText: "Header" },
                         { displayText: null, fullText: null, hoverText: null },
                         { displayText: "Instrumental", fullText: "Instrumental", hoverText: "Instrumental" },
-                        { displayText: null, fullText: null, hoverText: null },
-                        { displayText: "Kirish", fullText: "Kirish", hoverText: "Intro" },
-                        { displayText: "Chiqish", fullText: "Chiqish", hoverText: "Outro" },
+                        { displayText: "Snippet", fullText: "Snippet", hoverText: "Snippet" },
+                        { displayText: "Kiriş", fullText: "Kiriş", hoverText: "Intro" },
+                        { displayText: "Çiqiş", fullText: "Çiqiş", hoverText: "Outro" },
                         { displayText: "Skit", fullText: "Skit", hoverText: "Skit" },
                         { displayText: "Qism", fullText: "Qism", hoverText: "Part" },
-                        { displayText: "Koʻplet", fullText: "Koʻplet", hoverText: "Verse" },
+                        { displayText: "Köplet", fullText: "Köplet", hoverText: "Verse" },
                         { displayText: "Oldinaqarot", fullText: "Oldinaqarot", hoverText: "Pre-Chorus" },
                         { displayText: "Naqarot", fullText: "Naqarot", hoverText: "Chorus" },
-                        { displayText: "Keyingi-naq.", fullText: "Keyingi-naqarot", hoverText: "Post-Chorus" },
+                        { displayText: "Söngnaqarot", fullText: "Söngnaqarot", hoverText: "Post-Chorus" },
                         { displayText: "Refren", fullText: "Refren", hoverText: "Refrain" },
-                        { displayText: "Koʻprik", fullText: "Koʻprik", hoverText: "Bridge" },
+                        { displayText: "Köprik", fullText: "Köprik", hoverText: "Bridge" },
                         { displayText: "Breykdaun", fullText: "Breykdaun", hoverText: "Breakdown" },
                         { displayText: "Oraliq", fullText: "Oraliq", hoverText: "Interlude" },
-                        { displayText: "Cholgʻu qismi", fullText: "Cholgʻu qismi", hoverText: "Instrumental" },
-                        { displayText: "Oʻtish", fullText: "Oʻtish", hoverText: "Transition" },
+                        { displayText: "Ötiş", fullText: "Ötiş", hoverText: "Segue" },
+                        { displayText: "Çolğu qismi", fullText: "Çolğu qismi", hoverText: "Instrumental" },
+                        { displayText: "Çolğu kiriş qismi", fullText: "Çolğu kiriş qismi", hoverText: "Instrumental Intro" },
+                        { displayText: "Çolğu çiqiş qismi", fullText: "Çolğu çiqiş qismi", hoverText: "Instrumental Outro" },
+                        { displayText: "Sözsiz vokal", fullText: "Sözsiz vokal", hoverText: "Non-Lyrical Vocals" },
+                        { displayText: "Solo", fullText: "Solo", hoverText: "Solo" },
                         { displayText: "Build", fullText: "Build", hoverText: "Build" },
                         { displayText: "Drop", fullText: "Drop", hoverText: "Drop" }
                     ]
@@ -4578,22 +4583,26 @@ chrome.storage.local.get([
 
                         } else if (storedLanguage === 'da') {
                             const replacements = [
-                                [/\bblir(?:')?(?![\w'])/gi, "bli'r"],
-                                [/\bhvorn(?:')?(?![\w'])/gi, "hvor'n"],
-                                [/\bsån(?:')?(?![\w'])/gi, "så'n"],
-                                [/\bgir(?:')?(?![\w'])/gi, "gi'r"],
-                                [/\btar(?:')?(?![\w'])/gi, "ta'r"],
-                                [/\blar(?:')?(?![\w'])/gi, "la'r"],
+                                [/\bblir(?:')?(?= )/gi, "bli'r"],
+                                [/\bhvorn(?:')?(?= )/gi, "hvor'n"],
+                                [/\b(?:sån'?|sårn)(?= )/gi, "så'n"],
+                                [/\bgir(?:')?(?= )/gi, "gi'r"],
+                                [/\btar(?:')?(?= )/gi, "ta'r"],
+                                [/\blar(?:')?(?= )/gi, "la'r"],
 
-                                [/\b(?:ik|ikk)(?:')?(?![\w'])/gi, "ikk'"],
+                                [/\b(?:ik|ikk)(?:')?(?= )/gi, "ikk'"],
+                                [/\b(?:ogs|osse)(?= )/gi, "ogs'"],
 
-                                [/\bsku(?![\w'])/gi, "sku'"],
-                                [/\bska(?![\w'])/gi, "ska'"],
-                                [/\bhva(?![\w'])/gi, "hva'"],
-                                [/\bku(?![\w'])/gi, "ku'"],
-                                [/\bka(?![\w'])/gi, "ka'"],
+                                [/\bsku(?= )/gi, "sku'"],
+                                [/\bska(?= )/gi, "ska'"],
+                                [/\bhva(?= )/gi, "hva'"],
+                                [/\bku(?= )/gi, "ku'"],
+                                [/\bka(?= )/gi, "ka'"],
 
-                                [/\bgi(?![\w'])/gi, "gi'"],
+                                [/\bgi(?= )/gi, "gi'"],
+                                [/\bli(?= )/gi, "li'"],
+                                [/\bta(?= )/gi, "ta'"],
+                                [/\bbli(?= )/gi, "bli'"],
                             ];
 
                             for (const [pattern, replacement] of replacements) {

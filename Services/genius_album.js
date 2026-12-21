@@ -5536,7 +5536,8 @@ chrome.storage.local.get([
                         marginLeft: "0.15rem",
                         width: "0.5rem",
                         display: "inline-block",
-                        cursor: "pointer"
+                        cursor: "pointer",
+                        overflowWrap: "normal"
                     });
 
                     checkboxDiv.appendChild(checkbox);

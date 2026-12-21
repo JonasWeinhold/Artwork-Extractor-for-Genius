@@ -10,6 +10,7 @@ chrome.storage.local.get([
     'isGeniusArtistFollowButton',
     'isGeniusArtistSpreadsheetButton',
     'isGeniusArtistSearchArtistMetadata',
+    'isGeniusArtistRemoveArtwork',
     'isGeniusArtistRecords'
 ], async function (result) {
     const isGeniusArtistArtistPage = result.isGeniusArtistArtistPage ?? true;
@@ -22,6 +23,7 @@ chrome.storage.local.get([
     const isGeniusArtistFollowButton = result.isGeniusArtistFollowButton ?? false;
     const isGeniusArtistSpreadsheetButton = result.isGeniusArtistSpreadsheetButton ?? false;
     const isGeniusArtistSearchArtistMetadata = result.isGeniusArtistSearchArtistMetadata ?? true;
+    const isGeniusArtistRemoveArtwork = result.isGeniusArtistRemoveArtwork ?? false;
     const isGeniusArtistRecords = result.isGeniusArtistRecords ?? true;
 
 
@@ -63,21 +65,24 @@ chrome.storage.local.get([
 
             if (state?.currentPage === "profilePage") { //NEW
                 const userId = state?.session?.currentUser;
+                const userRole = state?.entities?.users?.[userId]?.roleForDisplay;
                 const artistId = state?.profilePage?.artist;
                 const alternateNames = state?.entities?.artists?.[artistId]?.alternateNames;
+                const hiddenAlternateNames = state?.entities?.artists?.[artistId]?.hiddenAlternateNames;
                 const baseName = state?.entities?.artists?.[artistId]?.nameComponents?.baseName;
                 const headerImageUrl = state?.entities?.artists?.[artistId]?.headerImageUrl;
                 const imageUrl = state?.entities?.artists?.[artistId]?.imageUrl;
 
                 if (!userId || !artistId) return;
 
-                if (isGeniusArtistArtistId) showArtistIdButtonNew(artistId, alternateNames);
+                if (isGeniusArtistArtistId) showArtistIdButtonNew(artistId, alternateNames, hiddenAlternateNames);
                 if (isGeniusArtistArtistPageInfo) showCoverInfoNew(headerImageUrl, imageUrl);
 
                 if (isGeniusArtistFollowButton) FollowButtonArtistPageNew(artistId);
                 if (isGeniusArtistSpreadsheetButton) getSpreadsheetNew(artistId, "artist");
 
                 if (isGeniusArtistSearchArtistMetadata) searchArtistMetadata(baseName);
+                if (isGeniusArtistRemoveArtwork) removeArtistArtwork(artistId, userRole);
 
             } else if (state?.currentPage === "islands") { //OLD
                 const { artistId, userId, artistData } = await getArtistInfo();
@@ -151,7 +156,7 @@ chrome.storage.local.get([
         identityTextContainer.appendChild(artistIdContainer);
     }
 
-    function showArtistIdButtonNew(artistId, alternateNames) {
+    function showArtistIdButtonNew(artistId, alternateNames, hiddenAlternateNames) {
         const profileContainer = document.querySelector('h2[class^="ProfileContent-desktop__Heading-"]');
         if (!profileContainer) return;
 
@@ -178,8 +183,10 @@ chrome.storage.local.get([
         idRow.appendChild(idLink);
         infoBox.appendChild(idRow);
 
-        const altNamesArray = Array.isArray(alternateNames) ? alternateNames : [];
-
+        const altNamesArray = [
+            ...(Array.isArray(alternateNames) ? alternateNames : []),
+            ...(Array.isArray(hiddenAlternateNames) ? hiddenAlternateNames : [])
+        ];
         if (altNamesArray.length > 0) {
             const akaRow = document.createElement('div');
 
@@ -774,6 +781,7 @@ chrome.storage.local.get([
 
         async function fetchSongsPage(id, type, page, perPage = 50, maxRetries = 5) {
             let attempt = 0;
+            id = "3492882";
 
             while (true) {
                 try {
@@ -1831,7 +1839,11 @@ chrome.storage.local.get([
                         "youtube": n => `https://www.youtube.com/results?search_query=${encodeURIComponent(n)}`,
                         "tidal": n => `https://listen.tidal.com/search?q=${encodeURIComponent(n)}`,
                         "amazon music": n => `https://music.amazon.com/search/${encodeURIComponent(n)}`,
+                        "deezer": n => `https://www.deezer.com/search/${encodeURIComponent(n)}`,
+                        "pandora": n => `https://www.pandora.com/search/${encodeURIComponent(n)}`,
+                        "yandex music": n => `https://music.yandex.com/search?text=${encodeURIComponent(n)}`,
                         "bandcamp": n => `https://bandcamp.com/search?q=${encodeURIComponent(n)}`,
+                        "beatstars": n => `https://www.beatstars.com/search?q=${encodeURIComponent(n)}`,
                         "soundcloud": n => `https://soundcloud.com/search?q=${encodeURIComponent(n)}`,
                     };
 
@@ -1853,6 +1865,84 @@ chrome.storage.local.get([
         });
     }
 
+    function removeArtistArtwork(artistId, userRoles) {
+        if (!userRoles.includes('transcriber') && !userRoles.includes('editor') && !userRoles.includes('moderator')) return;
+
+        const observer = new MutationObserver(() => {
+            const modal = document.querySelector('form[class^="MetadataModal-shared__MetadataModalForm"]');
+            if (!modal) return;
+
+            const photoField = modal.querySelector('[class*="EditArtistProfile__ArtistPhotoField-"]');
+            if (!photoField) return;
+
+            if (modal.querySelector('#artistEditButtons')) return;
+
+            const referenceButton = document.querySelector('button[class^="SmallButton__Container-"]');
+            if (!referenceButton) return;
+
+            const wrapper = document.createElement('div');
+            wrapper.id = "artistEditButtons";
+            wrapper.style.display = "flex";
+            wrapper.style.flexDirection = "column";
+            wrapper.style.gap = "0.5rem";
+            wrapper.style.marginTop = "0.5rem";
+
+            const buttonConfigs = [
+                {
+                    text: "Remove Artist Photo",
+                    //payload: { image_url: "https://assets.genius.com/images/default_cover_image.png" }
+                    payload: { image_url: null }
+                },
+                {
+                    text: "Remove Cover Image",
+                    //payload: { header_image_url: "https://assets.genius.com/images/default_banner.png" }
+                    payload: { header_image_url: null }
+                }
+            ];
+
+            buttonConfigs.forEach(cfg => {
+                const btn = document.createElement('button');
+                btn.type = "button";
+                btn.className = referenceButton.className;
+                btn.textContent = cfg.text;
+
+                btn.style.flex = "1";
+                btn.style.justifyContent = "center";
+                btn.style.backgroundColor = "white";
+                btn.style.color = "black";
+                btn.style.border = "1px solid";
+                btn.style.borderColor = "black";
+
+                btn.addEventListener("mouseover", () => {
+                    btn.style.backgroundColor = "black";
+                    btn.style.color = "white";
+                    btn.style.borderColor = "white";
+                });
+
+                btn.addEventListener("mouseout", () => {
+                    btn.style.backgroundColor = "white";
+                    btn.style.color = "black";
+                    btn.style.borderColor = "black";
+                });
+
+                btn.addEventListener("click", async () => {
+                    const confirmed = confirm(`Are you sure you want to ${cfg.text.toLowerCase()}?`);
+                    if (!confirmed) return;
+
+                    await updateArtistMetadata(artistId, cfg.payload);
+                });
+
+                wrapper.appendChild(btn);
+            });
+
+            photoField.appendChild(wrapper);
+        });
+
+        observer.observe(document.body, {
+            childList: true,
+            subtree: true
+        });
+    }
 
     ////////////////////////////////////////////////////////////////////////////////////////////////////
     //////////                            ALL SONGS / ALBUMS PAGES                            //////////
