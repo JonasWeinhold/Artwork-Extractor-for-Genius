@@ -3775,7 +3775,7 @@ chrome.storage.local.get([
                 },
                 "pl": { // Polish
                     Default: [
-                        { displayText: "Header", fullText: "Header", hoverText: "Header" },
+                        { displayText: "Tekst Piosenki", fullText: "Tekst Piosenki", hoverText: "Header" },
                         { displayText: null, fullText: null, hoverText: null },
                         { displayText: "Instrumental", fullText: "Instrumental", hoverText: "Instrumental" },
                         { displayText: "Snippet", fullText: "Snippet", hoverText: "Snippet" },
@@ -4019,11 +4019,11 @@ chrome.storage.local.get([
                         { displayText: "Oraliq", fullText: "Oraliq", hoverText: "Interlude" },
                         { displayText: "Ötiş", fullText: "Ötiş", hoverText: "Segue" },
                         { displayText: "Çolğu qismi", fullText: "Çolğu qismi", hoverText: "Instrumental" },
-                        { displayText: "Çolğu kiriş qismi", fullText: "Çolğu kiriş qismi", hoverText: "Instrumental Intro" },
-                        { displayText: "Çolğu çiqiş qismi", fullText: "Çolğu çiqiş qismi", hoverText: "Instrumental Outro" },
+                        { displayText: "Çolğu kiriş", fullText: "Çolğu kiriş qismi", hoverText: "Instrumental Intro" },
+                        { displayText: "Çolğu çiqiş", fullText: "Çolğu çiqiş qismi", hoverText: "Instrumental Outro" },
                         { displayText: "Sözsiz vokal", fullText: "Sözsiz vokal", hoverText: "Non-Lyrical Vocals" },
                         { displayText: "Solo", fullText: "Solo", hoverText: "Solo" },
-                        { displayText: "Build", fullText: "Build", hoverText: "Build" },
+                        { displayText: "Bild", fullText: "Bild", hoverText: "Build" },
                         { displayText: "Drop", fullText: "Drop", hoverText: "Drop" }
                     ]
                 },
