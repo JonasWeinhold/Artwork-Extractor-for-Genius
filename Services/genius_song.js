@@ -3776,7 +3776,7 @@ chrome.storage.local.get([
                 },
                 "pl": { // Polish
                     Default: [
-                        { displayText: "Header", fullText: "Header", hoverText: "Header" },
+                        { displayText: "Tekst Piosenki", fullText: "Tekst Piosenki", hoverText: "Header" },
                         { displayText: null, fullText: null, hoverText: null },
                         { displayText: "Instrumental", fullText: "Instrumental", hoverText: "Instrumental" },
                         { displayText: "Snippet", fullText: "Snippet", hoverText: "Snippet" },
