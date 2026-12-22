@@ -1683,7 +1683,7 @@ chrome.storage.local.get([
             "https://genius.com/artists/Genius-twi-kasadan",
             "https://genius.com/artists/Genius-ukrainian-translations",
             "https://genius.com/artists/Genius-urdu-translations",
-            "https://genius.com/artists/Genius-ozbekcha-tarjimalar",
+            "https://genius.com/artists/Genius-ozbekca-tarjimalar",
             "https://genius.com/artists/Genius-ban-dich-tieng-viet",
             "https://genius.com/artists/Genius-cyfieithiadau-cymraeg",
             "https://genius.com/artists/Genius-izinguqulelo-yesixhosa",

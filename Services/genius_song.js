@@ -1987,10 +1987,10 @@ chrome.storage.local.get([
         {
             value: "Uzbek",
             language: "uz",
-            artistName: "Genius Oʻzbekcha Tarjimalar",
+            artistName: "Genius Özbekça Tarjimalar",
             tagId: "347", //Translation
-            titleSuffix: "Oʻzbekcha Tarjima",
-            urlSlug: "Genius-ozbekcha-tarjimalar"
+            titleSuffix: "Özbekça tarjima",
+            urlSlug: "Genius-ozbekca-tarjimalar"
         },
         {
             value: "Vietnamese",
@@ -3130,6 +3130,7 @@ chrome.storage.local.get([
                     'pt': `[Letra de "${songTitle}"${featuringText}]`,
                     'sq': `[Teksti i "${songTitle}"${featuringText} në shqip]`,
                     'tr': `["${songTitle}"${featuringText} için Türkçe şarkı sözleri]`,
+                    'uz': `[${primaryArtistsText} — «${songTitle}» qöşiği tarjimasi${featuringText}]`,
                     'vi': `[Lời dịch tiếng Việt cho "${songTitle}"${featuringText}]`,
                 },
                 Snippet: {
@@ -3142,7 +3143,7 @@ chrome.storage.local.get([
                     'pt': `<b>[Letra da [prévia]()]</b>`,
                     'sk': `<b>[Lyrics from [Snippet]()]</b>`,
                     'tr': `<b>[[Kesit]() şarkı sözleri, resmî sözler yayımlanınca güncellenecektir]</b>`,
-                    'uz': `<b>[Parçadan matn]</b>`,
+                    'uz': `<b>[[Parçadan]() matn]</b>`,
                 }
             };
 
@@ -4002,7 +4003,7 @@ chrome.storage.local.get([
                 "uz": { // Uzbek
                     Default: [
                         { displayText: "Header", fullText: "Header", hoverText: "Header" },
-                        { displayText: null, fullText: null, hoverText: null },
+                        { displayText: "Translation", fullText: "Translation", hoverText: "Translation" },
                         { displayText: "Instrumental", fullText: "Instrumental", hoverText: "Instrumental" },
                         { displayText: "Snippet", fullText: "Snippet", hoverText: "Snippet" },
                         { displayText: "Kiriş", fullText: "Kiriş", hoverText: "Intro" },
@@ -4018,12 +4019,12 @@ chrome.storage.local.get([
                         { displayText: "Breykdaun", fullText: "Breykdaun", hoverText: "Breakdown" },
                         { displayText: "Oraliq", fullText: "Oraliq", hoverText: "Interlude" },
                         { displayText: "Ötiş", fullText: "Ötiş", hoverText: "Segue" },
-                        { displayText: "Çolğu qismi", fullText: "Çolğu qismi", hoverText: "Instrumental" },
-                        { displayText: "Çolğu kiriş qismi", fullText: "Çolğu kiriş qismi", hoverText: "Instrumental Intro" },
-                        { displayText: "Çolğu çiqiş qismi", fullText: "Çolğu çiqiş qismi", hoverText: "Instrumental Outro" },
+                        { displayText: "Çolğu qismi", fullText: "Çolğu qismi", hoverText: "Instrumental Break" },
+                        { displayText: "Çolğu kiriş", fullText: "Çolğu kiriş qismi", hoverText: "Instrumental Intro" },
+                        { displayText: "Çolğu çiqiş", fullText: "Çolğu çiqiş qismi", hoverText: "Instrumental Outro" },
                         { displayText: "Sözsiz vokal", fullText: "Sözsiz vokal", hoverText: "Non-Lyrical Vocals" },
                         { displayText: "Solo", fullText: "Solo", hoverText: "Solo" },
-                        { displayText: "Build", fullText: "Build", hoverText: "Build" },
+                        { displayText: "Bild", fullText: "Bild", hoverText: "Build" },
                         { displayText: "Drop", fullText: "Drop", hoverText: "Drop" }
                     ]
                 },
@@ -4383,8 +4384,9 @@ chrome.storage.local.get([
                 '´': "'", 	// Acute Accent
                 '＇': "'", 	// Fullwidth Apostrophe
                 'ʹ': "'", 	// Modifier Letter Prime
-                //'ʻ': "'", 	// Modifier Letter Turned Comma
-                'ʼ': "'", 	// Modifier Letter Apostrophe
+                'ʻ': storedLanguage !== 'uz' ? "'" : "ʼ",   // Modifier Letter Turned Comma
+                '’': storedLanguage !== 'uz' ? "'" : "ʼ",   // Right Single Quotation Mark
+                'ʼ': storedLanguage !== 'uz' ? "'" : "ʼ",   // Modifier Letter Apostrophe
                 'ʽ': "'", 	// Modifier Letter Reversed Comma
                 'ʾ': "'", 	// Modifier Letter Right Half Ring
                 'ʿ': "'", 	// Modifier Letter Left Half Ring
@@ -4414,8 +4416,8 @@ chrome.storage.local.get([
             const replacementsLanguage = {
                 '„': '"', 	// Double Low-9 Quotation Mark (German)
                 '“': '"', 	// Left Double Quotation Mark (German)
-                '«': '"',	// Left Pointing Double Angle Quotation Mark (Ukraine/Russia)
-                '»': '"',	// Right Pointing Double Angle Quotation Mark (Ukraine/Russia)
+                '«': '"',	// Left Pointing Double Angle Quotation Mark (Russian/Ukrainian/Uzbek)
+                '»': '"',	// Right Pointing Double Angle Quotation Mark (Russian/Ukrainian/Uzbek)
                 '《': '"',	// Left Pointing Double Angle Quotation Mark (Chinese)
                 '》': '"',	// Right Pointing Double Angle Quotation Mark (Chinese)
                 '"': (i => {
@@ -4424,15 +4426,13 @@ chrome.storage.local.get([
                     } else if (storedLanguage === 'zh' || storedLanguage === 'zh-Hant') {
                         return i % 2 === 0 ? '《' : '》'; 	// Chinese quotation marks
                     } else if (storedLanguage === 'ru' || storedLanguage === 'uk' || storedLanguage === 'uz') {
-                        return i % 2 === 0 ? '«' : '»'; 	// Russian/Ukrainian quotation marks
+                        return i % 2 === 0 ? '«' : '»'; 	// Russian/Ukrainian/Uzbek quotation marks
                     } else {
                         return '"'; // Default quotation mark
                     }
                 })
             };
 
-            replacementsLanguage['ʻ'] = storedLanguage !== 'uz' ? "'" : "ʻ";   // Modifier Letter Turned Comma
-            replacementsLanguage['’'] = storedLanguage !== 'uz' ? "'" : "’";   // Right Single Quotation Mark
 
 
             const lines = text.split('\n');

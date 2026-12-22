@@ -2100,7 +2100,7 @@ chrome.storage.local.get([
                     'srpski': 'sr',
                     'Svenska': 'sv',
                     'Türkçe': 'tr',
-                    'o‘zbekcha': 'uz',
+                    'Özbekça': 'uz',
                     'Tiếng Việt': 'vi',
                     '简体中文 (Simplified Chinese)': 'zh',
                     '繁體中文 (Traditional Chinese)': 'zh-Hant',
@@ -2977,7 +2977,7 @@ chrome.storage.local.get([
                     'srpski',
                     'Svenska',
                     'Türkçe',
-                    'o‘zbekcha',
+                    'Özbekça',
                     'Tiếng Việt',
                     '简体中文 (Simplified Chinese)',
                     '繁體中文 (Traditional Chinese)'
@@ -4266,7 +4266,7 @@ chrome.storage.local.get([
                     { label: "srpski", value: "sr" },
                     { label: "Svenska", value: "sv" },
                     { label: "Türkçe", value: "tr" },
-                    { label: "o‘zbekcha", value: "uz" },
+                    { label: "Özbekça", value: "uz" },
                     { label: "Tiếng Việt", value: "vi" },
                     { label: "简体中文 (Simplified Chinese)", value: "zh" },
                     { label: "繁體中文 (Traditional Chinese)", value: "zh-Hant" }
