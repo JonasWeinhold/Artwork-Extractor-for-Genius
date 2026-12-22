@@ -781,7 +781,6 @@ chrome.storage.local.get([
 
         async function fetchSongsPage(id, type, page, perPage = 50, maxRetries = 5) {
             let attempt = 0;
-            id = "3492882";
 
             while (true) {
                 try {
